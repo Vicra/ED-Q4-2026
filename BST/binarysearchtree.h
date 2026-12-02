@@ -13,6 +13,10 @@ public:
     // funcs
     void insert(int val);
     Node* insertRecursive(Node* current, Node* newNode);
+
+    bool search(int val);
+    bool searchRecursive(Node* current, int val);
+
     void print();
 };
 
