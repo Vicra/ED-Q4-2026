@@ -14,5 +14,6 @@ int main(){
     t.insert(45);
     t.print();
     cout << t.search(46) << endl;
+    t.preorder();
     return 0;
 }

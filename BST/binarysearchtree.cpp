@@ -64,3 +64,36 @@ Node* BinarySearchTree::insertRecursive(Node* current, Node* newNode){
     }
     return current;
 }
+
+void BinarySearchTree::preorder(){
+    return preorderRecursive(root);
+}
+
+void BinarySearchTree::inorder(){
+    return inorderRecursive(root);
+}
+
+void BinarySearchTree::postorder(){
+    return postorderRecursive(root);
+}
+
+void BinarySearchTree::preorderRecursive(Node* current){
+    if(current == nullptr) return;
+    cout << current->value << ",";
+    preorderRecursive(current->left);
+    preorderRecursive(current->right);
+}
+
+void BinarySearchTree::inorderRecursive(Node* current){
+    if(current == nullptr) return;
+    preorderRecursive(current->left);
+    cout << current->value << ",";
+    preorderRecursive(current->right);
+}
+
+void BinarySearchTree::postorderRecursive(Node* current){
+    if(current == nullptr) return;
+    preorderRecursive(current->left);
+    preorderRecursive(current->right);
+    cout << current->value << ",";
+}
