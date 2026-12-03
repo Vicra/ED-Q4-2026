@@ -8,6 +8,73 @@ BinarySearchTree::BinarySearchTree() {
     root = nullptr;
 }
 
+BinarySearchTree::~BinarySearchTree() {
+    destroyRecursive(root);
+    root = nullptr;
+}
+
+void BinarySearchTree::remove(int val){
+    root = removeRecursive(root, val);
+}
+
+Node* BinarySearchTree::removeRecursive(Node* current, int val){
+    if(current == nullptr) return nullptr;
+    if(val < current->value){
+        current->left = removeRecursive(current->left, val);
+        return current;
+    } else if(val > current->value){
+        current->right = removeRecursive(current->right, val);
+        return current;
+    } else {
+        // encontre el valor
+        // 1er caso: nodo hoja (no tiene left ni right)
+        if(current->left == nullptr && current->left == nullptr){
+            delete current;
+            return nullptr;
+        }
+    }
+    return nullptr;
+}
+
+// el menor en base a un subarbol (current)
+Node* BinarySearchTree::min(Node* current){
+    if(current == nullptr) return nullptr;
+    if(current->left != nullptr){
+        return min(current->left);
+    } else {
+        return current;
+    }
+}
+
+// el mayor en base a un subarbol (current)
+Node* BinarySearchTree::max(Node* current){
+    if(current == nullptr) return nullptr;
+    if(current->right != nullptr){
+        return max(current->right);
+    } else {
+        return current;
+    }
+}
+
+Node* BinarySearchTree::successor(Node* node){
+    return min(node->right);
+}
+
+Node* BinarySearchTree::predecessor(Node* node){
+    return max(node->left);
+}
+
+void BinarySearchTree::destroyRecursive(Node* current){
+    // caso base
+    if(current == nullptr) return;
+
+    // caso recursivo
+    destroyRecursive(current->left);
+    destroyRecursive(current->right);
+    cout << "Destroying..." << current->value << endl;
+    delete current;
+}
+
 void BinarySearchTree::print(){
     cout << "Holis" << endl;
 }
